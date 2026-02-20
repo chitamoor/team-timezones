@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team Timezones</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #1a1a1a;
+      color: #fff;
+      margin: 0;
+      padding: 20px;
+      min-height: 100vh;
+    }
+    
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    
+    .header h1 {
+      margin: 0 0 20px 0;
+      font-size: 2.5em;
+      font-weight: 300;
+    }
+    
+    .controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+    
+    .team-selector select {
+      background: #2a2a2a;
+      color: #fff;
+      border: 1px solid #444;
+      border-radius: 8px;
+      padding: 10px 15px;
+      font-size: 16px;
+      min-width: 200px;
+    }
+    
+    .time-control {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      background: #2a2a2a;
+      padding: 15px 20px;
+      border-radius: 12px;
+      border: 1px solid #444;
+    }
+    
+    .time-slider {
+      width: 300px;
+      height: 6px;
+      background: #444;
+      border-radius: 3px;
+      outline: none;
+      -webkit-appearance: none;
+    }
+    
+    .time-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      background: #007AFF;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+    
+    .time-slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      background: #007AFF;
+      border-radius: 50%;
+      cursor: pointer;
+      border: none;
+    }
+    
+    .current-time {
+      font-size: 18px;
+      font-weight: 600;
+      color: #007AFF;
+      min-width: 120px;
+      text-align: center;
+    }
+    
+    .timeline-container {
+      background: #2a2a2a;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 20px auto;
+      max-width: 1200px;
+      border: 1px solid #444;
+    }
+    
+    .timeline-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid #444;
+    }
+    
+    .timeline-date {
+      font-size: 18px;
+      font-weight: 600;
+      color: #ccc;
+    }
+    
+    .timezone-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    
+    .timezone-row {
+      display: flex;
+      align-items: center;
+      padding: 12px 15px;
+      background: #333;
+      border-radius: 8px;
+      transition: background-color 0.2s;
+    }
+    
+    .timezone-row:hover {
+      background: #3a3a3a;
+    }
+    
+    .timezone-info {
+      display: flex;
+      align-items: center;
+      min-width: 250px;
+    }
+    
+    .timezone-flag {
+      width: 24px;
+      height: 18px;
+      margin-right: 12px;
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+    
+    .timezone-name {
+      font-weight: 600;
+      margin-right: 8px;
+    }
+    
+    .timezone-location {
+      color: #bbb;
+      font-size: 14px;
+    }
+    
+    .timezone-time {
+      font-size: 20px;
+      font-weight: 600;
+      margin-left: auto;
+      min-width: 100px;
+      text-align: right;
+    }
+    
+    .timezone-date {
+      color: #888;
+      font-size: 14px;
+      margin-left: 15px;
+      min-width: 80px;
+    }
+    
+    .current-indicator {
+      background: #007AFF !important;
+      color: white;
+    }
+    
+    .loading, .error {
+      text-align: center;
+      padding: 40px;
+      font-size: 18px;
+    }
+    
+    .loading {
+      color: #888;
+    }
+    
+    .error {
+      color: #ff6b6b;
+    }
+    
+    .reset-btn {
+      background: #444;
+      color: #fff;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    
+    .reset-btn:hover {
+      background: #555;
+    }
+    
+    /* Instructions Section */
+    .instructions-container {
+      background: #2a2a2a;
+      border-radius: 12px;
+      margin: 40px auto 20px auto;
+      max-width: 1200px;
+      border: 1px solid #444;
+      overflow: hidden;
+    }
+    
+    .instructions-header {
+      padding: 20px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #333;
+      transition: background-color 0.2s;
+    }
+    
+    .instructions-header:hover {
+      background: #3a3a3a;
+    }
+    
+    .instructions-header h3 {
+      margin: 0;
+      font-size: 1.2em;
+    }
+    
+    .toggle-icon {
+      font-size: 1.2em;
+      transition: transform 0.3s;
+    }
+    
+    .toggle-icon.rotated {
+      transform: rotate(180deg);
+    }
+    
+    .instructions-content {
+      padding: 0 20px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+    }
+    
+    .instructions-content.expanded {
+      max-height: 2000px;
+      padding: 20px;
+    }
+    
+    .instruction-step {
+      margin-bottom: 25px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #444;
+    }
+    
+    .instruction-step:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+    
+    .instruction-step h4 {
+      margin: 0 0 10px 0;
+      color: #007AFF;
+      font-size: 1.1em;
+    }
+    
+    .instruction-step p, .instruction-step li {
+      color: #ccc;
+      line-height: 1.5;
+    }
+    
+    .instruction-step ol, .instruction-step ul {
+      margin: 10px 0;
+      padding-left: 20px;
+    }
+    
+    .code-example {
+      background: #1a1a1a;
+      border: 1px solid #555;
+      border-radius: 6px;
+      padding: 15px;
+      margin: 10px 0;
+      font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+      font-size: 14px;
+      color: #f8f8f2;
+      white-space: pre;
+      overflow-x: auto;
+    }
+    
+    .timezone-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin: 15px 0;
+    }
+    
+    .timezone-item {
+      background: #333;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    
+    .contribute-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+      margin: 15px 0;
+    }
+    
+    .contribute-option {
+      background: #333;
+      padding: 15px;
+      border-radius: 8px;
+      border-left: 3px solid #007AFF;
+    }
+    
+    .github-link {
+      display: inline-block;
+      background: #007AFF;
+      color: white;
+      padding: 8px 15px;
+      border-radius: 6px;
+      text-decoration: none;
+      margin-top: 10px;
+      font-size: 14px;
+      transition: background-color 0.2s;
+    }
+    
+    .github-link:hover {
+      background: #0056b3;
+    }
+    
+    code {
+      background: #444;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+      font-size: 0.9em;
+    }
+    
+    a {
+      color: #007AFF;
+      text-decoration: none;
+    }
+    
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Team Timezones</h1>
+    
+    <div class="controls">
+      <div class="team-selector">
+        <select id="teamSelect">
+          <option value="">Loading teams...</option>
+        </select>
+      </div>
+      
+      <div class="time-control">
+        <span>Time:</span>
+        <input type="range" id="timeSlider" class="time-slider" min="0" max="1439" step="15" value="0">
+        <div class="current-time" id="currentTime">12:00 AM</div>
+        <button class="reset-btn" id="resetBtn" title="Jump to current time (rounded to nearest 15 minutes)">Now</button>
+        <div style="color: #888; font-size: 12px; margin-left: 10px; max-width: 200px; line-height: 1.3;">
+          Drag to see times at different hours • 15-min increments • "Now" rounds to nearest quarter-hour
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div id="timelineContainer" class="timeline-container" style="display: none;">
+    <div class="timeline-header">
+      <div class="timeline-date" id="timelineDate">Today</div>
+    </div>
+    <div id="timezoneList" class="timezone-list">
+      <!-- Timezone rows will be populated here -->
+    </div>
+  </div>
+  
+  <div id="loadingMessage" class="loading">Select a team to view timezones</div>
+
+  <!-- Instructions Section -->
+  <div class="instructions-container">
+    <div class="instructions-header" onclick="toggleInstructions()">
+      <h3>📝 How to Add or Edit Teams</h3>
+      <span class="toggle-icon" id="toggleIcon">▼</span>
+    </div>
+    <div class="instructions-content" id="instructionsContent">
+      <div class="instruction-step">
+        <h4>🚀 Quick Start</h4>
+        <p>Want to add your team or update existing data? It's super easy!</p>
+      </div>
+      
+      <div class="instruction-step">
+        <h4>📁 Add a New Team</h4>
+        <ol>
+          <li>Create a new JSON file in the <code>teams/</code> folder</li>
+          <li>Name it <code>team-yourteamname.json</code></li>
+          <li>Use this format:</li>
+        </ol>
+        <div class="code-example">
+{
+  "teamName": "Your Team Name",
+  "members": [
+    {
+      "name": "Alice",
+      "timezone": "America/Los_Angeles",
+      "location": "San Francisco, CA"
+    },
+    {
+      "name": "Bob", 
+      "timezone": "Europe/London",
+      "location": "London, UK"
+    },
+    {
+      "name": "Charlie",
+      "timezone": "Asia/Kolkata"
+    }
+  ]
+}
+        </div>
+      </div>
+      
+      <div class="instruction-step">
+        <h4>🌍 Common Timezones</h4>
+        <div class="timezone-grid">
+          <div class="timezone-item"><strong>US West:</strong> America/Los_Angeles</div>
+          <div class="timezone-item"><strong>US East:</strong> America/New_York</div>
+          <div class="timezone-item"><strong>UK:</strong> Europe/London</div>
+          <div class="timezone-item"><strong>India:</strong> Asia/Kolkata</div>
+          <div class="timezone-item"><strong>Japan:</strong> Asia/Tokyo</div>
+          <div class="timezone-item"><strong>Australia:</strong> Australia/Sydney</div>
+          <div class="timezone-item"><strong>Canada:</strong> America/Toronto</div>
+          <div class="timezone-item"><strong>Ukraine:</strong> Europe/Kyiv</div>
+          <div class="timezone-item"><strong>Colombia:</strong> America/Bogota</div>
+          <div class="timezone-item"><strong>Costa Rica:</strong> America/Costa_Rica</div>
+          <div class="timezone-item"><strong>Brazil:</strong> America/Sao_Paulo</div>
+          <div class="timezone-item"><strong>Argentina:</strong> America/Buenos_Aires</div>
+        </div>
+        <p><small>💡 Find more timezones at <a href="https://en.wikipedia.org/wiki/List_of_tz_database_time_zones" target="_blank">Wikipedia TZ Database</a></small></p>
+      </div>
+      
+      <div class="instruction-step">
+        <h4>🔧 How to Contribute</h4>
+        <div class="contribute-options">
+          <div class="contribute-option">
+            <strong>Option 1: GitHub (Recommended)</strong>
+            <p>Fork the repository, add your team file, and create a pull request</p>
+            <a href="https://github.com/chitamoor/team-timezones" target="_blank" class="github-link">
+              🔗 Open GitHub Repository
+            </a>
+          </div>
+          <div class="contribute-option">
+            <strong>Option 2: Send to Admin</strong>
+            <p>Create your team JSON and send it to the repository maintainer</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="instruction-step">
+        <h4>✨ Pro Tips</h4>
+        <ul>
+          <li>Team names are automatically formatted (team-frontend → FRONTEND)</li>
+          <li>Members are sorted alphabetically automatically</li>
+          <li>The app will auto-discover your new team file</li>
+          <li>Use standard timezone identifiers for best results</li>
+        </ul>
+      </div>
+      
+      <div class="instruction-step">
+        <h4>📍 Location Field (Optional)</h4>
+        <ul>
+          <li><strong>timezone</strong>: Required - Used for time calculations (e.g., "Asia/Kolkata")</li>
+          <li><strong>location</strong>: Optional - Actual city/location to display (e.g., "Pune, India")</li>
+          <li>If location is not provided, the timezone will be displayed</li>
+          <li>Backward compatible with old format using "location" field for timezone</li>
+        </ul>
+      </div>
+      
+      <div class="instruction-step">
+        <h4>📋 JSON Structure</h4>
+        <ul>
+          <li><strong>teamName</strong>: Display name for your team (shown in dropdown)</li>
+          <li><strong>members</strong>: Array of team member objects</li>
+          <li><strong>timezone</strong>: Required - Used for time calculations (e.g., "Asia/Kolkata")</li>
+          <li><strong>location</strong>: Optional - Actual city/location to display (e.g., "Pune, India")</li>
+          <li>If location is not provided, the timezone will be displayed</li>
+          <li>Backward compatible with old array format</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let availableTeams = [];
+    let currentTeamData = [];
+    let userTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    let baseTime = new Date();
+    
+    // Timezone to flag/color mapping
+    const timezoneFlags = {
+      'America/Los_Angeles': { flag: '🇺🇸', color: '#4CAF50' },
+      'America/Denver': { flag: '🇺🇸', color: '#2196F3' },
+      'America/Toronto': { flag: '🇨🇦', color: '#FF9800' },
+      'America/La_Paz': { flag: '🇧🇴', color: '#9C27B0' },
+      'Asia/Kolkata': { flag: '🇮🇳', color: '#F44336' },
+      'Europe/London': { flag: '🇬🇧', color: '#607D8B' },
+      'Europe/Berlin': { flag: '🇩🇪', color: '#795548' },
+      'Asia/Tokyo': { flag: '🇯🇵', color: '#E91E63' },
+      'Australia/Sydney': { flag: '🇦🇺', color: '#00BCD4' },
+      // Additional common timezones
+      'America/New_York': { flag: '🇺🇸', color: '#3F51B5' },
+      'America/Chicago': { flag: '🇺🇸', color: '#009688' },
+      'America/Phoenix': { flag: '🇺🇸', color: '#FF5722' },
+      'America/Sao_Paulo': { flag: '🇧🇷', color: '#8BC34A' },
+      'America/Mexico_City': { flag: '🇲🇽', color: '#CDDC39' },
+      'Europe/Paris': { flag: '🇫🇷', color: '#FFC107' },
+      'Europe/Amsterdam': { flag: '🇳🇱', color: '#FF9800' },
+      'Europe/Madrid': { flag: '🇪🇸', color: '#795548' },
+      'Europe/Rome': { flag: '🇮🇹', color: '#4CAF50' },
+      'Europe/Stockholm': { flag: '🇸🇪', color: '#2196F3' },
+      'Asia/Shanghai': { flag: '🇨🇳', color: '#F44336' },
+      'Asia/Singapore': { flag: '🇸🇬', color: '#E91E63' },
+      'Asia/Seoul': { flag: '🇰🇷', color: '#9C27B0' },
+      'Asia/Bangkok': { flag: '🇹🇭', color: '#673AB7' },
+      'Asia/Dubai': { flag: '🇦🇪', color: '#3F51B5' },
+      'Australia/Melbourne': { flag: '🇦🇺', color: '#009688' },
+      'Pacific/Auckland': { flag: '🇳🇿', color: '#00BCD4' },
+      'Africa/Cairo': { flag: '🇪🇬', color: '#FF5722' },
+      'Africa/Johannesburg': { flag: '🇿🇦', color: '#8BC34A' },
+      // Canada
+      'America/Vancouver': { flag: '🇨🇦', color: '#E91E63' },
+      'America/Edmonton': { flag: '🇨🇦', color: '#9C27B0' },
+      'America/Winnipeg': { flag: '🇨🇦', color: '#673AB7' },
+      'America/Montreal': { flag: '🇨🇦', color: '#3F51B5' },
+      'America/Halifax': { flag: '🇨🇦', color: '#009688' },
+      'America/St_Johns': { flag: '🇨🇦', color: '#00BCD4' },
+      // Ukraine
+      'Europe/Kiev': { flag: '🇺🇦', color: '#2196F3' },
+      'Europe/Kyiv': { flag: '🇺🇦', color: '#2196F3' },
+      // Latin America
+      'America/Bogota': { flag: '🇨🇴', color: '#FFC107' },
+      'America/Costa_Rica': { flag: '🇨🇷', color: '#4CAF50' },
+      'America/Guatemala': { flag: '🇬🇹', color: '#FF9800' },
+      'America/Tegucigalpa': { flag: '🇭🇳', color: '#795548' },
+      'America/Managua': { flag: '🇳🇮', color: '#607D8B' },
+      'America/Panama': { flag: '🇵🇦', color: '#9E9E9E' },
+      'America/Caracas': { flag: '🇻🇪', color: '#F44336' },
+      'America/Lima': { flag: '🇵🇪', color: '#E91E63' },
+      'America/Quito': { flag: '🇪🇨', color: '#9C27B0' },
+      'America/Santiago': { flag: '🇨🇱', color: '#673AB7' },
+      'America/Buenos_Aires': { flag: '🇦🇷', color: '#3F51B5' },
+      'America/Montevideo': { flag: '🇺🇾', color: '#009688' },
+      'America/Asuncion': { flag: '🇵🇾', color: '#00BCD4' },
+      'America/Rio_Branco': { flag: '🇧🇷', color: '#FF5722' },
+      'America/Manaus': { flag: '🇧🇷', color: '#8BC34A' },
+      'America/Fortaleza': { flag: '🇧🇷', color: '#CDDC39' },
+      'America/Recife': { flag: '🇧🇷', color: '#FFC107' },
+      'America/Belize': { flag: '🇧🇿', color: '#FF9800' },
+      'America/El_Salvador': { flag: '🇸🇻', color: '#795548' }
+    };
+
+    function getQueryParam(name) {
+      const urlParams = new URLSearchParams(window.location.search);
+      return urlParams.get(name);
+    }
+
+    function updateURL(teamName) {
+      const url = new URL(window.location);
+      if (teamName) {
+        url.searchParams.set('team', teamName);
+      } else {
+        url.searchParams.delete('team');
+      }
+      window.history.pushState({}, '', url);
+    }
+
+    async function discoverTeams() {
+      try {
+        // Start with known teams that exist
+        const knownTeams = ['team-nexus', 'team-aurora'];
+        const discoveredTeams = [];
+        
+        // Test each known team
+        for (const team of knownTeams) {
+          try {
+            const res = await fetch(`teams/${team}.json`);
+            if (res.ok) {
+              discoveredTeams.push(team);
+            }
+          } catch (e) {
+            // Ignore errors for non-existent teams
+          }
+        }
+        
+        return discoveredTeams.length > 0 ? discoveredTeams : ['team-nexus'];
+      } catch (error) {
+        console.error('Error discovering teams:', error);
+        return ['team-nexus'];
+      }
+    }
+
+    async function populateTeamSelector() {
+      const teamSelect = document.getElementById('teamSelect');
+      
+      try {
+        availableTeams = await discoverTeams();
+        teamSelect.innerHTML = '<option value="">Select a team...</option>';
+        
+        // Load team names from JSON files
+        for (const team of availableTeams) {
+          try {
+            const res = await fetch(`teams/${team}.json`);
+            if (res.ok) {
+              const teamData = await res.json();
+              const option = document.createElement('option');
+              option.value = team;
+              // Use teamName from JSON if available, otherwise format the filename
+              option.textContent = teamData.teamName || team.replace('team-', '').replace('-', ' ').toUpperCase();
+              teamSelect.appendChild(option);
+            }
+          } catch (e) {
+            // Fallback to filename formatting if JSON parsing fails
+            const option = document.createElement('option');
+            option.value = team;
+            option.textContent = team.replace('team-', '').replace('-', ' ').toUpperCase();
+            teamSelect.appendChild(option);
+          }
+        }
+        
+        const currentTeam = getQueryParam('team');
+        if (currentTeam && availableTeams.includes(currentTeam)) {
+          teamSelect.value = currentTeam;
+        }
+        
+      } catch (error) {
+        teamSelect.innerHTML = '<option value="">Error loading teams</option>';
+        console.error('Error populating team selector:', error);
+      }
+    }
+
+    async function fetchTeamConfig(teamName) {
+      const res = await fetch(`teams/${teamName}.json`);
+      if (!res.ok) throw new Error('Team configuration not found.');
+      const data = await res.json();
+      
+      // Support both new format (with teamName and members) and old format (array)
+      if (data.members && Array.isArray(data.members)) {
+        return data.members;
+      } else if (Array.isArray(data)) {
+        return data;
+      } else {
+        throw new Error('Invalid team configuration format.');
+      }
+    }
+
+    function formatTime(date) {
+      const hours = date.getHours();
+      const mins = date.getMinutes();
+      const ampm = hours >= 12 ? 'PM' : 'AM';
+      const displayHour = ((hours + 11) % 12 + 1);
+      const displayMins = mins.toString().padStart(2, '0');
+      return `${displayHour}:${displayMins} ${ampm}`;
+    }
+
+    function formatDate(date) {
+      return date.toLocaleDateString('en-US', { 
+        weekday: 'short', 
+        month: 'short', 
+        day: 'numeric' 
+      });
+    }
+
+    function getTimeAtOffset(baseDate, minutesOffset) {
+      const newDate = new Date(baseDate);
+      newDate.setMinutes(newDate.getMinutes() + minutesOffset);
+      return newDate;
+    }
+
+    function calculateTimezoneTime(baseTime, fromTimezone, toTimezone) {
+      // The baseTime represents a time in the user's local timezone
+      // We want to find what time it is in the target timezone at that same moment
+      
+      // Create a date representing "today" at the slider time in the user's timezone
+      const today = new Date();
+      const userTime = new Date(today.getFullYear(), today.getMonth(), today.getDate(), 
+                               baseTime.getHours(), baseTime.getMinutes(), 0);
+      
+      // Now convert this exact moment to the target timezone
+      // We'll use the fact that toLocaleString with timeZone gives us the local time in that zone
+      const targetTimeString = userTime.toLocaleString("en-CA", {
+        timeZone: toTimezone,
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      });
+      
+      // Parse the result back into a Date object
+      const [datePart, timePart] = targetTimeString.split(', ');
+      const [year, month, day] = datePart.split('-').map(Number);
+      const [hour, minute] = timePart.split(':').map(Number);
+      
+      return new Date(year, month - 1, day, hour, minute, 0);
+    }
+
+    function updateTimeDisplay() {
+      const slider = document.getElementById('timeSlider');
+      const currentTimeDisplay = document.getElementById('currentTime');
+      const timelineDate = document.getElementById('timelineDate');
+      
+      const minutesFromMidnight = parseInt(slider.value);
+      const sliderTime = new Date();
+      sliderTime.setHours(0, minutesFromMidnight, 0, 0);
+      
+      currentTimeDisplay.textContent = formatTime(sliderTime);
+      
+      // Update all timezone displays
+      updateTimezoneDisplay(sliderTime);
+      
+      // Update date display
+      timelineDate.textContent = formatDate(sliderTime);
+    }
+
+    function updateTimezoneDisplay(baseTime) {
+      const timezoneList = document.getElementById('timezoneList');
+      if (!currentTeamData.length) return;
+      
+      // Sort team members alphabetically
+      const sortedTeam = [...currentTeamData].sort((a, b) => a.name.localeCompare(b.name));
+      
+      timezoneList.innerHTML = '';
+      
+      sortedTeam.forEach(member => {
+        // Support both old format (location as timezone) and new format (timezone + location)
+        const timezone = member.timezone || member.location;
+        const actualLocation = member.location && member.timezone ? member.location : null;
+        
+        const memberTime = calculateTimezoneTime(baseTime, userTimezone, timezone);
+        const timeStr = formatTime(memberTime);
+        const dateStr = formatDate(memberTime);
+        
+        const flagInfo = timezoneFlags[timezone] || { flag: '🌍', color: '#666' };
+        
+        const row = document.createElement('div');
+        row.className = 'timezone-row';
+        
+        // Highlight if it's current user's timezone
+        if (timezone === userTimezone) {
+          row.classList.add('current-indicator');
+        }
+        
+        // Create location display - show actual location if available, otherwise show timezone
+        const locationDisplay = actualLocation || timezone.replace(/_/g, ' ').replace('America/', '').replace('Asia/', '').replace('Europe/', '');
+        
+        row.innerHTML = `
+          <div class="timezone-info">
+            <div class="timezone-flag" style="background-color: ${flagInfo.color}">
+              ${flagInfo.flag}
+            </div>
+            <div class="timezone-name">${member.name}</div>
+            <div class="timezone-location">${locationDisplay}</div>
+          </div>
+          <div class="timezone-time">${timeStr}</div>
+          <div class="timezone-date">${dateStr}</div>
+        `;
+        
+        timezoneList.appendChild(row);
+      });
+    }
+
+    async function loadTeam(teamName) {
+      const loadingMessage = document.getElementById('loadingMessage');
+      const timelineContainer = document.getElementById('timelineContainer');
+      
+      if (!teamName) {
+        loadingMessage.style.display = 'block';
+        timelineContainer.style.display = 'none';
+        loadingMessage.textContent = 'Select a team to view timezones';
+        return;
+      }
+
+      loadingMessage.style.display = 'block';
+      timelineContainer.style.display = 'none';
+      loadingMessage.textContent = 'Loading team timezones...';
+
+      try {
+        currentTeamData = await fetchTeamConfig(teamName);
+        
+        loadingMessage.style.display = 'none';
+        timelineContainer.style.display = 'block';
+        
+        // Initialize slider to current time
+        const now = new Date();
+        const minutesFromMidnight = now.getHours() * 60 + now.getMinutes();
+        // Round to nearest 15-minute increment to match slider step
+        const roundedMinutes = Math.round(minutesFromMidnight / 15) * 15;
+        document.getElementById('timeSlider').value = roundedMinutes;
+        
+        updateTimeDisplay();
+        
+      } catch (err) {
+        loadingMessage.textContent = `Error: ${err.message}`;
+        loadingMessage.className = 'error';
+        timelineContainer.style.display = 'none';
+      }
+    }
+
+    // Event listeners
+    document.addEventListener('DOMContentLoaded', async () => {
+      await populateTeamSelector();
+      
+      const teamSelect = document.getElementById('teamSelect');
+      const timeSlider = document.getElementById('timeSlider');
+      const resetBtn = document.getElementById('resetBtn');
+      
+      teamSelect.addEventListener('change', (e) => {
+        const selectedTeam = e.target.value;
+        updateURL(selectedTeam);
+        loadTeam(selectedTeam);
+      });
+      
+      timeSlider.addEventListener('input', updateTimeDisplay);
+      
+      resetBtn.addEventListener('click', () => {
+        const now = new Date();
+        const minutesFromMidnight = now.getHours() * 60 + now.getMinutes();
+        // Round to nearest 15-minute increment to match slider step
+        const roundedMinutes = Math.round(minutesFromMidnight / 15) * 15;
+        timeSlider.value = roundedMinutes;
+        updateTimeDisplay();
+      });
+      
+      // Load initial team - default to team-nexus if no team specified
+      let initialTeam = getQueryParam('team');
+      if (!initialTeam) {
+        initialTeam = 'team-nexus';
+        updateURL(initialTeam);
+      }
+      
+      if (availableTeams.includes(initialTeam)) {
+        teamSelect.value = initialTeam;
+      }
+      
+      loadTeam(initialTeam);
+    });
+    
+    // Instructions toggle functionality
+    function toggleInstructions() {
+      const content = document.getElementById('instructionsContent');
+      const icon = document.getElementById('toggleIcon');
+      
+      if (content.classList.contains('expanded')) {
+        content.classList.remove('expanded');
+        icon.classList.remove('rotated');
+      } else {
+        content.classList.add('expanded');
+        icon.classList.add('rotated');
+      }
+    }
+  </script>
+</body>
+</html>

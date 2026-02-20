@@ -1,0 +1,90 @@
+{
+  "teamName": "Nexus",
+  "members": [
+    {
+      "name": "Alex Morgan",
+      "timezone": "America/Los_Angeles",
+      "location": "Los Angeles, CA, USA"
+    },
+    {
+      "name": "Blake Rivera",
+      "timezone": "America/Los_Angeles",
+      "location": "Los Angeles, CA, USA"
+    },
+    {
+      "name": "Priya Sharma",
+      "timezone": "Asia/Kolkata",
+      "location": "Pune, India"
+    },
+    {
+      "name": "Raj Patel",
+      "timezone": "Asia/Kolkata",
+      "location": "Pune, India"
+    },
+    {
+      "name": "Ananya Singh",
+      "timezone": "Asia/Kolkata",
+      "location": "Pune, India"
+    },
+    {
+      "name": "Vikram Kumar",
+      "timezone": "Asia/Kolkata",
+      "location": "Pune, India"
+    },
+    {
+      "name": "Neha Gupta",
+      "timezone": "Asia/Kolkata",
+      "location": "Pune, India"
+    },
+    {
+      "name": "Sanjay Verma",
+      "timezone": "Asia/Kolkata",
+      "location": "Pune, India"
+    },
+    {
+      "name": "Carlos Mendez",
+      "timezone": "America/La_Paz",
+      "location": "La Paz, Bolivia"
+    },
+    {
+      "name": "Maria Garcia",
+      "timezone": "America/Bogota",
+      "location": "Bogota, Colombia"
+    },
+    {
+      "name": "Jordan Lee",
+      "timezone": "America/Los_Angeles",
+      "location": "Seattle, WA, USA"
+    },
+    {
+      "name": "Taylor Kim",
+      "timezone": "America/Los_Angeles",
+      "location": "California, USA"
+    },
+    {
+      "name": "Casey Chen",
+      "timezone": "America/Los_Angeles",
+      "location": "California, USA"
+    },
+    {
+      "name": "Sam Wu",
+      "timezone": "America/Los_Angeles",
+      "location": "Seattle, WA, USA"
+    },
+    {
+      "name": "Lucas Silva",
+      "timezone": "America/Sao_Paulo",
+      "location": "Sao Paulo, Brazil"
+    },
+    {
+      "name": "Jamie Torres",
+      "timezone": "America/Phoenix",
+      "location": "Arizona, USA"
+    },
+    {
+      "name": "Robin Larson",
+      "timezone": "America/Toronto",
+      "location": "Toronto, Canada"
+    }
+  ]
+}

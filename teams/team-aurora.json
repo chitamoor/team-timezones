@@ -1,0 +1,95 @@
+{
+  "teamName": "Aurora",
+  "members": [
+    {
+      "name": "Alex Carter",
+      "timezone": "America/Los_Angeles",
+      "location": "Los Angeles, CA, USA"
+    },
+    {
+      "name": "Jordan Smith",
+      "timezone": "America/Phoenix",
+      "location": "Arizona, USA"
+    },
+    {
+      "name": "Morgan Davis",
+      "timezone": "America/Chicago",
+      "location": "Chicago, IL, USA"
+    },
+    {
+      "name": "Cameron Brown",
+      "timezone": "America/Phoenix",
+      "location": "Arizona, USA"
+    },
+    {
+      "name": "Riley Johnson",
+      "timezone": "America/Los_Angeles",
+      "location": "Seattle, WA, USA"
+    },
+    {
+      "name": "Avery Williams",
+      "timezone": "America/Los_Angeles",
+      "location": "Seattle, WA, USA"
+    },
+    {
+      "name": "Quinn Martinez",
+      "timezone": "America/Los_Angeles",
+      "location": "Seattle, WA, USA"
+    },
+    {
+      "name": "Skyler Anderson",
+      "timezone": "America/Los_Angeles",
+      "location": "California, USA"
+    },
+    {
+      "name": "Parker Wilson",
+      "timezone": "America/Los_Angeles",
+      "location": "California, USA"
+    },
+    {
+      "name": "Drew Thompson",
+      "timezone": "America/Toronto",
+      "location": "Toronto, Canada"
+    },
+    {
+      "name": "Reese Taylor",
+      "timezone": "America/Phoenix",
+      "location": "Arizona, USA"
+    },
+    {
+      "name": "Casey Moore",
+      "timezone": "America/Los_Angeles",
+      "location": "San Francisco, CA, USA"
+    },
+    {
+      "name": "Jamie Lewis",
+      "timezone": "Europe/London",
+      "location": "London, UK"
+    },
+    {
+      "name": "Emery Walker",
+      "timezone": "Australia/Sydney",
+      "location": "Sydney, Australia"
+    },
+    {
+      "name": "Finley Hall",
+      "timezone": "America/Los_Angeles",
+      "location": "California, USA"
+    },
+    {
+      "name": "Sawyer Young",
+      "timezone": "America/Los_Angeles",
+      "location": "California, USA"
+    },
+    {
+      "name": "Harlow King",
+      "timezone": "America/Los_Angeles",
+      "location": "Kirkland, WA, USA"
+    },
+    {
+      "name": "Rowan Scott",
+      "timezone": "America/Los_Angeles",
+      "location": "Kirkland, WA, USA"
+    }
+  ]
+}
